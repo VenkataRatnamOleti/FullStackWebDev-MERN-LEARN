@@ -1,36 +1,62 @@
 import { useState } from "react";
 
 export default function Form() {
-  let [fullName, setFullName] = useState("");
-  let [userName, setUserName] = useState("");
+  let [formData, setFormData] = useState({
+    fullName: "",
+    userName: "",
+    password: ""
+  })
 
-  let handleNameChange = (event) => {
-    setFullName(event.target.value);
-  };
+  let handleInputChange = (event) =>{
+    setFormData((prevData) => {
+        return {
+            ...prevData,
+            [event.target.name]: event.target.value
+        }
+    })
+  }
 
-  let handleUserName = (event) => {
-    setUserName(event.target.value);
+  let submitHandler = (event) => {
+    event.preventDefault();
+    setFormData({
+        fullName: "",
+        userName: "",
+        password: ""
+    });
   }
 
   return (
-    <form>
+    <form onSubmit={submitHandler}>
       <label htmlFor="fullName">Full Name: </label>
       <input
         type="text"
         placeholder="Enter Your Full Name"
-        value={fullName}
-        onChange={handleNameChange}
+        value={formData.fullName}
+        onChange={handleInputChange}
         id="fullName"
+        name="fullName"
       />
       <br />
       <br />
-      <label htmlFor="username">Username: </label>
+      <label htmlFor="userName">Username: </label>
       <input
         type="text"
         placeholder="Enter Your Username"
-        value={userName}
-        onChange={handleUserName}
-        id="username"
+        value={formData.userName}
+        onChange={handleInputChange}
+        id="userName"
+        name="userName"
+      />
+      <br />
+      <br />
+      <label htmlFor="password">Password: </label>
+      <input
+        type="password"
+        placeholder="Enter Your Password"
+        value={formData.password}
+        onChange={handleInputChange}
+        id="password"
+        name="password"
       />
       <br />
       <br />
