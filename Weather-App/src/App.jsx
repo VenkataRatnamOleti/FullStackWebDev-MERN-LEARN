@@ -1,13 +1,11 @@
-import './App.css'
-import SearchForm from "./SearchForm";
-import InfoBox from './InfoBox';
+import "./App.css";
+import WeatherApp from "./WeatherApp";
 function App() {
   return (
     <div>
-     <SearchForm />
-     <InfoBox />
+      <WeatherApp />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
