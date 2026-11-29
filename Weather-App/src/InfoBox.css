@@ -1,0 +1,12 @@
+.info-box{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+    width: 100%;
+}
+
+.info-box div{
+    width: 345px;
+}
